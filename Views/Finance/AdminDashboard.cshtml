@@ -1,0 +1,515 @@
+@{
+    Layout = null;
+    var TotalIncome = ViewBag.TotalIncome ?? 0;
+    var TotalAssigned = ViewBag.TotalAssigned ?? 0;
+    var AvailableBalance = ViewBag.AvailableBalance ?? 0;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Finance Hub</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f6fb; }
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card .icon-box {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px;
+        }
+        .bg-purple-light { background: #f3e8ff; color: #7e22ce; }
+        .bg-green-light { background: #dcfce7; color: #15803d; }
+        .bg-blue-light { background: #dbeafe; color: #1d4ed8; }
+        
+        .premium-table {
+            background: #fff;
+            border-radius: 16px;
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .premium-table table { margin-bottom: 0; }
+        .premium-table th { background: #f8fafc; font-weight: 600; color: #475569; text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid #e2e8f0; }
+        .premium-table td { vertical-align: middle; color: #334155; font-size: 0.9rem; border-bottom: 1px solid #f1f5f9; }
+        
+        .table-sticky-footer {
+            background: linear-gradient(90deg, #1e293b, #0f172a);
+            color: white;
+            padding: 16px 24px;
+            border-top: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-stat { display: flex; flex-direction: column; }
+        .footer-stat .lbl { font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; font-weight: 600; }
+        .footer-stat .val { font-size: 1.1rem; font-weight: 700; color: #fff; }
+
+        .navbar { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .modal-content { border-radius: 16px; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        .modal-header { background: #f8fafc; border-bottom: 1px solid #e2e8f0; border-radius: 16px 16px 0 0; }
+        
+        .modal-balance-header {
+            display: flex;
+            gap: 1rem;
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .mbh-item { flex: 1; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
+        .mbh-item:last-child { border-right: none; }
+        .mbh-item .lbl { font-size: 0.65rem; text-transform: uppercase; color: #94a3b8; }
+        .mbh-item .val { font-weight: 700; font-size: 1rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg px-4 py-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-dark" href="#"><i class="fa-solid fa-shapes text-primary me-2"></i>Finance Hub</a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="@Url.Action("TransactionLog", "Finance")" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="fa-solid fa-clock-rotate-left me-1"></i> Transaction Log</a>
+                <span class="text-muted small ms-2"><i class="fa-solid fa-user-shield me-1"></i> Admin: @Session["FFullName"]</span>
+                <a href="@Url.Action("Logout", "Finance")" class="btn btn-sm btn-outline-danger rounded-pill px-3">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-4">
+        <!-- Top Stats -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 small fw-bold text-uppercase">Total Income Pool</p>
+                            <h3 class="fw-bold text-dark m-0">&#8377;@TotalIncome.ToString("N0")</h3>
+                        </div>
+                        <div class="icon-box bg-purple-light"><i class="fa-solid fa-arrow-down"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 small fw-bold text-uppercase">Assigned to Accountants</p>
+                            <h3 class="fw-bold text-dark m-0">&#8377;@TotalAssigned.ToString("N0")</h3>
+                        </div>
+                        <div class="icon-box bg-blue-light"><i class="fa-solid fa-share-nodes"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #059669); color: white;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1 small fw-bold text-uppercase opacity-75">Net Available Balance</p>
+                            <h3 class="fw-bold m-0">&#8377;@AvailableBalance.ToString("N0")</h3>
+                        </div>
+                        <div class="icon-box" style="background: rgba(255,255,255,0.2);"><i class="fa-solid fa-wallet text-white"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Add Income Form -->
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                        <h5 class="fw-bold text-dark"><i class="fa-solid fa-circle-plus text-primary me-2"></i>Add System Income</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="@Url.Action("AddIncome", "Finance")" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-muted">Company / Source Name</label>
+                                <select name="CompanyName" class="form-select bg-light border-0" required>
+                                    <option value="" disabled selected>Select Source...</option>
+                                    <option value="Technosys">Technosys</option>
+                                    <option value="Techcellance">Techcellance</option>
+                                    <option value="Technologies">Technologies</option>
+                                    <option value="Media">Media</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-muted">Amount Received (&#8377;)</label>
+                                <input type="number" step="0.01" name="Amount" class="form-control bg-light border-0" required placeholder="0">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-muted">Payment Mode</label>
+                                <select name="PaymentMode" id="PaymentMode" class="form-select bg-light border-0" required>
+                                    <option value="" disabled selected>Select Mode...</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Cheque">Cheque</option>
+                                    <option value="UPI">UPI</option>
+                                    <option value="Card">Card</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Conditional Fields -->
+                            <div id="chequeFields" style="display:none;" class="mb-3 p-3 bg-light rounded border">
+                                <label class="form-label small fw-bold text-muted">Cheque Number</label>
+                                <input type="text" name="ChequeNum" class="form-control" placeholder="123456">
+                            </div>
+                            <div id="upiFields" style="display:none;" class="mb-3 p-3 bg-light rounded border">
+                                <label class="form-label small fw-bold text-muted">Transaction Number</label>
+                                <input type="text" name="UpiTransNum" class="form-control mb-2" placeholder="TXN...">
+                                <label class="form-label small fw-bold text-muted">Upload Screenshot</label>
+                                <input type="file" name="PaymentScreenshot" class="form-control form-control-sm" accept="image/*">
+                            </div>
+                            <div id="cardFields" style="display:none;" class="mb-3 p-3 bg-light rounded border">
+                                <label class="form-label small fw-bold text-muted">Card Owner Name</label>
+                                <input type="text" name="CardOwner" class="form-control mb-2" placeholder="Name on card">
+                                <label class="form-label small fw-bold text-muted">Card Number</label>
+                                <input type="text" name="CardNumber" class="form-control mb-2" placeholder="**** **** **** 1234">
+                                <label class="form-label small fw-bold text-muted">Upload saving screen</label>
+                                <input type="file" name="PaymentScreenshot" class="form-control form-control-sm" accept="image/*">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-muted">Description & Profit Info</label>
+                                <textarea name="Description" class="form-control bg-light border-0" rows="3" placeholder="Additional details..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold">Register Income</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incomes Table (With Assign Funds Button) -->
+            <div class="col-md-9">
+                <div class="premium-table h-100 position-relative">
+                    <div class="p-4 d-flex justify-content-between align-items-center bg-white border-bottom" style="border-color:#f1f5f9;">
+                        <div>
+                            <h5 class="fw-bold m-0"><i class="fa-solid fa-vault text-warning me-2"></i>Income Array & Assignments</h5>
+                            <p class="text-muted small m-0 mt-1">Assign funds to accountants from specific income lines.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-grow-1">
+                        <table class="table table-hover w-100" id="incomesTable">
+                            <thead>
+                                <tr>
+                                    <th>Cmp. Source</th>
+                                    <th>Original Amt</th>
+                                    <th>Available Bal</th>
+                                    <th>Received By</th>
+                                    <th>Mode / Ref</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (System.Data.DataRow row in ((System.Data.DataTable)ViewBag.Incomes).Rows)
+                                {
+                                    decimal rowAmt = Convert.ToDecimal(row["Amount"]);
+                                    decimal rowAvail = Convert.ToDecimal(row["RowAvailableBalance"]);
+                                    
+                                    <tr>
+                                        <td class="fw-bold">@row["CompanyName"]</td>
+                                        <td class="text-muted fw-bold">&#8377;@rowAmt.ToString("N0")</td>
+                                        <td class="text-success fw-bold">&#8377;@rowAvail.ToString("N0")</td>
+                                        <td>@row["ReceivedBy"]</td>
+                                        <td>
+                                            @row["PaymentMode"]
+                                            @if(row["PaymentMode"].ToString() == "Cheque") { <small class="d-block text-muted">@row["ChequeNum"]</small> }
+                                            @if(row["PaymentMode"].ToString() == "UPI") { <small class="d-block text-muted">@row["UpiTransNum"]</small> }
+                                            @if(row["PaymentMode"].ToString() == "Card") { <small class="d-block text-muted">@row["CardOwner"] - @row["CardNumber"]</small> }
+                                            @if(row["ScreenshotPath"] != DBNull.Value) { <a href="@Url.Content(row["ScreenshotPath"].ToString())" target="_blank" class="d-block small text-primary"><i class="fa-solid fa-image me-1"></i>Receipt</a> }
+                                        </td>
+                                        <td>
+                                            @if (rowAvail > 0)
+                                            {
+                                                <button class="btn btn-sm btn-dark rounded-pill shadow-sm assign-trigger"
+                                                        data-id="@row["IncomeId"]" 
+                                                        data-source="@row["CompanyName"]"
+                                                        data-orig="@rowAmt"
+                                                        data-avail="@rowAvail">
+                                                    Assign Fund
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-light text-muted border">Depleted</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Sticky Footer -> Net available -->
+                    <div class="table-sticky-footer">
+                        <div class="footer-stat">
+                            <span class="lbl"><i class="fa-solid fa-arrow-down text-success me-1"></i>Global System Income</span>
+                            <span class="val">&#8377;@TotalIncome.ToString("N0")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Assigned Funds Table Display -->
+        <div class="premium-table mt-4 position-relative">
+            <div class="p-4 d-flex justify-content-between align-items-center bg-white border-bottom" style="border-color:#f1f5f9;">
+                <div>
+                    <h5 class="fw-bold m-0"><i class="fa-solid fa-list-check text-success me-2"></i>Funds Distributed to Accountants</h5>
+                    <p class="text-muted small m-0 mt-1">Track the exact distributions given to accountants.</p>
+                </div>
+            </div>
+            <div class="p-4">
+                <table class="table table-hover w-100" id="assignedTable">
+                    <thead>
+                        <tr>
+                            <th>Accountant</th>
+                            <th>Parent Income</th>
+                            <th>Purpose</th>
+                            <th>Assigned</th>
+                            <th>Spent (Logged)</th>
+                            <th>Date</th>
+                            <th class="text-end">Expense Breakdown</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (System.Data.DataRow row in ((System.Data.DataTable)ViewBag.AssignedFunds).Rows)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px; height:32px">
+                                            <i class="fa-solid fa-user small"></i>
+                                        </div>
+                                        <span class="fw-bold">@row["FullName"]</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-light text-dark border"><i class="fa-solid fa-link text-muted me-1"></i> @row["SourceName"]</span></td>
+                                <td>@row["Purpose"]</td>
+                                <td class="fw-bold text-dark">&#8377;@Convert.ToDecimal(row["Amount"]).ToString("N0")</td>
+                                <td>
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-2 py-1">
+                                        &#8377;@Convert.ToDecimal(row["Spent"]).ToString("N0")
+                                    </span>
+                                </td>
+                                <td>@Convert.ToDateTime(row["AssignDate"]).ToString("dd MMM yyyy")</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-primary rounded-pill view-expense-btn" data-id="@row["FundId"]" data-purpose="@row["Purpose"]">
+                                        <i class="fa-regular fa-eye me-1"></i> View Detail
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Add Expense (Assign Fund) Modal -->
+    <div class="modal fade" id="addExpenseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-dark"><i class="fa-solid fa-money-bill-transfer text-primary me-2"></i>Assign Funds to Accountant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 pt-3">
+                    
+                    <p class="small text-muted mb-2">Assigning balance from: <strong class="text-dark" id="dispSource"></strong></p>
+
+                    <!-- REQUIRED HEADER [Total Amount | Spend Amount | Available Balance] -->
+                    <div class="modal-balance-header">
+                        <div class="mbh-item">
+                            <div class="lbl">Original Income</div>
+                            <div class="val text-success" id="dispOrig">&#8377;0</div>
+                        </div>
+                        <div class="mbh-item border-0">
+                            <div class="lbl">Row Available</div>
+                            <div class="val text-info" id="dispAvail">&#8377;0</div>
+                        </div>
+                    </div>
+
+                    <form action="@Url.Action("AssignFund", "Finance")" method="post" id="assignForm">
+                        <input type="hidden" name="IncomeId" id="modIncomeId" />
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Recipient Accountant</label>
+                            <select name="AssignedToUserId" class="form-select bg-light border-0" required>
+                                <option value="" disabled selected>Select an accountant...</option>
+                                @foreach(System.Data.DataRow u in ((System.Data.DataTable)ViewBag.Accountants).Rows)
+                                {
+                                    <option value="@u["UserId"]">@u["FullName"]</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Amount to Assign (&#8377;)</label>
+                            <input type="number" step="0.01" name="Amount" id="assignAmount" class="form-control bg-light border-0" required placeholder="Must be <= Row Available">
+                            <div class="form-text text-danger" id="amountError" style="display:none;">Cannot assign more than available row balance!</div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted">Purpose of Fund</label>
+                            <textarea name="Purpose" class="form-control bg-light border-0" required rows="2" placeholder="e.g. Office Supplies for March"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100 rounded-pill fw-bold">Transfer Fund</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Expense (Nested List) Modal -->
+    <div class="modal fade" id="viewExpenseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-dark"><i class="fa-solid fa-list-ul text-primary me-2"></i>Accountant Itemized Spending</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 pt-3">
+                    <div class="bg-light p-3 rounded-3 mb-3 border">
+                        <span class="small text-muted fw-bold text-uppercase">Fund Purpose</span>
+                        <h6 class="m-0 fw-bold pt-1" id="ve-purpose">...</h6>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="small text-uppercase text-muted">Item Name</th>
+                                    <th class="small text-uppercase text-muted">Amount Spent</th>
+                                    <th class="small text-uppercase text-muted">Justification / Purpose</th>
+                                    <th class="small text-uppercase text-muted">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ve-tbody">
+                                <!-- Ajax loaded -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Close Viewer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            
+            // Initialize DataTables
+            $('#incomesTable').DataTable({ pageLength: 5, bLengthChange: false });
+            $('#assignedTable').DataTable({ pageLength: 5, bLengthChange: false });
+
+            // Assign Fund Trigger Logic
+            var maxRowAvailable = 0;
+            $('.assign-trigger').click(function() {
+                var btn = $(this);
+                maxRowAvailable = parseFloat(btn.data('avail'));
+                
+                $('#modIncomeId').val(btn.data('id'));
+                $('#dispSource').text(btn.data('source'));
+                $('#dispOrig').html('&#8377;' + parseFloat(btn.data('orig')).toFixed(0));
+                $('#dispAvail').html('&#8377;' + maxRowAvailable.toFixed(0));
+                
+                $('#assignAmount').val('');
+                $('#assignAmount').attr('max', maxRowAvailable);
+                $('#amountError').hide();
+                $('#assignAmount').removeClass('is-invalid');
+                $('button[type="submit"]', '#assignForm').prop('disabled', false);
+                
+                var myModal = new bootstrap.Modal(document.getElementById('addExpenseModal'));
+                myModal.show();
+            });
+
+            // Validation for Row Available Balance on Assign
+            $('#assignAmount').on('input', function() {
+                var val = parseFloat($(this).val());
+                if(val > maxRowAvailable) {
+                    $('#amountError').show();
+                    $(this).addClass('is-invalid');
+                    $('button[type="submit"]', '#assignForm').prop('disabled', true);
+                } else {
+                    $('#amountError').hide();
+                    $(this).removeClass('is-invalid');
+                    $('button[type="submit"]', '#assignForm').prop('disabled', false);
+                }
+            });
+
+            // View Expense Nested List via AJAX
+            $('#assignedTable').on('click', '.view-expense-btn', function() {
+                var id = $(this).data('id');
+                var purp = $(this).data('purpose');
+                $('#ve-purpose').text(purp);
+                $('#ve-tbody').html('<tr><td colspan="4" class="text-center py-4"><div class="spinner-border text-primary spinner-border-sm"></div> Loading...</td></tr>');
+                
+                $.get('@Url.Action("GetFundDetails", "Finance")/' + id, function(data) {
+                    var html = '';
+                    if(data && data.length > 0) {
+                        data.forEach(function(item) {
+                            html += '<tr>' +
+                                    '<td class="fw-bold text-dark">' + item.ItemName + '</td>' +
+                                    '<td class="text-danger">&#8377;' + item.Amount.toFixed(0) + '</td>' +
+                                    '<td class="text-muted">' + item.Purpose + '</td>' +
+                                    '<td>' + item.Date + '</td>' +
+                                    '</tr>';
+                        });
+                    } else {
+                        html = '<tr><td colspan="4" class="text-center text-muted py-4">No itemized tracking recorded yet.</td></tr>';
+                    }
+                    $('#ve-tbody').html(html);
+                });
+                
+                var myModal = new bootstrap.Modal(document.getElementById('viewExpenseModal'));
+                myModal.show();
+            });
+
+            // Conditional Forms for Adding Income
+            $('#PaymentMode').on('change', function() {
+                var mode = $(this).val();
+                $('#chequeFields, #upiFields, #cardFields').hide();
+                $('#chequeFields input, #upiFields input, #cardFields input').prop('required', false);
+                
+                if(mode == "Cheque") { 
+                    $('#chequeFields').slideDown(); 
+                    $('#chequeFields input').prop('required', true); 
+                }
+                else if(mode == "UPI") { 
+                    $('#upiFields').slideDown(); 
+                    $('input[name="UpiTransNum"]').prop('required', true); 
+                }
+                else if(mode == "Card") { 
+                    $('#cardFields').slideDown(); 
+                    $('input[name="CardOwner"], input[name="CardNumber"]').prop('required', true); 
+                }
+            });
+        });
+    </script>
+</body>
+</html>

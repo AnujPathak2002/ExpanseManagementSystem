@@ -1,0 +1,140 @@
+@{
+    Layout = null;
+    var TotalIncome = ViewBag.TotalIncome ?? 0;
+    var TotalSpentActual = ViewBag.TotalSpentActual ?? 0;
+    var AvailableBalance = TotalIncome - TotalSpentActual;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Log - Finance Hub</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .navbar { background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .box-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg px-4 py-3 sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-dark" href="#"><i class="fa-solid fa-shapes text-primary me-2"></i>Finance Hub</a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="@Url.Action("AdminDashboard", "Finance")" class="btn btn-sm btn-light border rounded-pill px-3 shadow-sm"><i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container p-4 mt-4">
+        
+        <div class="mb-4">
+            <h3 class="fw-bold m-0"><i class="fa-solid fa-clock-rotate-left text-success me-2"></i>Master Transaction Log</h3>
+            <p class="text-muted">A chronological ledger tracking every rupee entering, assigning, and leaving the system.</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="box-card p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1 small fw-bold text-uppercase">Total Amount In</p>
+                        <h4 class="fw-bold text-success m-0">&#8377;@TotalIncome.ToString("N0")</h4>
+                    </div>
+                    <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle fs-4"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box-card p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1 small fw-bold text-uppercase">Total Spend Amount</p>
+                        <h4 class="fw-bold text-danger m-0">&#8377;@TotalSpentActual.ToString("N0")</h4>
+                    </div>
+                    <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-circle fs-4"><i class="fa-solid fa-receipt"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box-card p-3 d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: white;">
+                    <div>
+                        <p class="mb-1 small fw-bold text-uppercase opacity-75">Net Available Balance</p>
+                        <h4 class="fw-bold m-0 text-white">&#8377;@AvailableBalance.ToString("N0")</h4>
+                    </div>
+                    <div class="bg-white bg-opacity-10 text-white p-3 rounded-circle fs-4"><i class="fa-solid fa-wallet"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box-card p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle w-100" id="txTable">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Event Type</th>
+                            <th>Source (From)</th>
+                            <th>Destination / Item</th>
+                            <th>Amount</th>
+                            <th>Purpose / Justification</th>
+                            <th>Additional Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (System.Data.DataRow row in ((System.Data.DataTable)ViewBag.Transactions).Rows)
+                        {
+                            string tType = row["TransType"].ToString();
+                            string badgeClass = "bg-secondary";
+                            if(tType == "INCOME") { badgeClass = "bg-success"; }
+                            if(tType == "HR ASSIGNMENT") { badgeClass = "bg-warning text-dark"; }
+                            if(tType == "ACCOUNTANT EXPENSE") { badgeClass = "bg-danger"; }
+
+                            <tr>
+                                <td data-sort="@Convert.ToDateTime(row["TransDate"]).ToString("yyyyMMddHHmmss")">
+                                    <span class="small fw-semibold text-secondary"><i class="fa-regular fa-calendar me-1"></i>@Convert.ToDateTime(row["TransDate"]).ToString("dd MMM yyyy")</span>
+                                </td>
+                                <td><span class="badge @badgeClass rounded-pill">@tType</span></td>
+                                <td class="fw-bold">@row["FromName"]</td>
+                                <td class="fw-bold">
+                                    @if(tType == "ACCOUNTANT EXPENSE") {
+                                        <span class="badge bg-light text-dark border me-1"><i class="fa-solid fa-tag text-muted me-1"></i>Item</span>@row["ToName"]
+                                    } else {
+                                        @row["ToName"]
+                                    }
+                                </td>
+                                <td class="fw-bold fs-6">&#8377;@Convert.ToDecimal(row["Amount"]).ToString("N0")</td>
+                                <td class="small text-muted" style="max-width:250px;">@row["Purpose"]</td>
+                                <td class="small text-muted"><i class="fa-solid fa-circle-info text-info me-1"></i>@row["Details"]</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Sort by Date Column (0) Descending by default
+            $('#txTable').DataTable({
+                "order": [[ 0, "desc" ]],
+                "pageLength": 15
+            });
+        });
+    </script>
+</body>
+</html>

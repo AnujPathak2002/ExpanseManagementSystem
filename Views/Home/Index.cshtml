@@ -1,0 +1,80 @@
+@{
+    ViewBag.Title = "Welcome";
+}
+
+<div class="container-fluid p-0 overflow-hidden" style="background: #e2e8f0; min-height: 100vh;">
+    <div class="container h-100">
+        <div class="row align-items-center" style="min-height: 90vh;">
+            
+            <!-- Left Side: Illustration Focus -->
+            <div class="col-lg-6 order-lg-1 d-flex justify-content-center">
+                 <div class="position-relative">
+                     <!-- Using a professional finance illustration from Unsplash -->
+                     <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?q=80&w=2071&auto=format&fit=crop" alt="Expense Management" class="img-fluid drop-animation rounded-4 shadow-lg" style="max-height: 500px;">
+                 </div>
+            </div>
+
+            <!-- Right Side: Text Focus -->
+            <div class="col-lg-6 order-lg-2 ps-lg-5">
+                 <div class="p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-white p-2 rounded-circle shadow-sm me-3">
+                             <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" width="40" alt="Logo">
+                        </div>
+                        <span class="text-uppercase fw-bold text-muted small ls-2">Smart eGenius Campus</span>
+                    </div>
+                    
+                    <h1 class="display-3 fw-black text-dark mb-2" style="font-weight: 800; letter-spacing: -2px;">
+                        EXPENSE <br>
+                        <span class="text-primary">MANAGEMENT</span>
+                    </h1>
+                    
+                    <p class="lead text-muted mb-5" style="max-width: 500px;">
+                        Streamline your campus finances. Track budgets, analyze spending, and generate reports with our premium dashboard.
+                    </p>
+
+                    <div class="d-flex gap-3">
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg" style="background-color: #0f172a; border:none;">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i> LOGIN NOW
+                        </a>
+                        <a href="#features" class="btn btn-outline-dark btn-lg px-4 py-3 rounded-pill fw-bold border-2">
+                            Overview
+                        </a>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="features" class="container py-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="premium-card h-100 p-4 hover-up">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle p-4 mb-4 mx-auto" style="width: 80px; height: 80px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-chart-pie fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">Visual Analytics</h4>
+                <p class="text-muted">Interactive charts and timeline graphs to visualize your spending habits.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="premium-card h-100 p-4 hover-up">
+                <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle p-4 mb-4 mx-auto" style="width: 80px; height: 80px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-file-invoice-dollar fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">Budget & Reports</h4>
+                <p class="text-muted">Set category-wise budgets and export detailed reports in Excel/PDF.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="premium-card h-100 p-4 hover-up">
+                <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle p-4 mb-4 mx-auto" style="width: 80px; height: 80px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa-solid fa-mobile-screen-button fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">WhatsApp Integration</h4>
+                <p class="text-muted">Get support and updates directly on WhatsApp with our floating integration.</p>
+            </div>
+        </div>
+    </div>
+</div>

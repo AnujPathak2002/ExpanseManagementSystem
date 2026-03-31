@@ -1,0 +1,80 @@
+D:\Krishna\Project\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.csproj.CoreCompileInputs.cache
+D:\Krishna\Project\ExpenseManagementSystem\bin\ExpenseManagementSystem.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\ExpenseManagementSystem.pdb
+D:\Krishna\Project\ExpenseManagementSystem\bin\Antlr3.Runtime.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\Microsoft.Web.Infrastructure.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\Newtonsoft.Json.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Helpers.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Mvc.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Optimization.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Razor.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.WebPages.Deployment.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.WebPages.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.WebPages.Razor.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\WebGrease.dll
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Helpers.xml
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Mvc.xml
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Optimization.xml
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.WebPages.xml
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.WebPages.Deployment.xml
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.WebPages.Razor.xml
+D:\Krishna\Project\ExpenseManagementSystem\bin\Newtonsoft.Json.xml
+D:\Krishna\Project\ExpenseManagementSystem\bin\Antlr3.Runtime.pdb
+D:\Krishna\Project\ExpenseManagementSystem\bin\System.Web.Razor.xml
+D:\Krishna\Project\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.dll
+D:\Krishna\Project\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.pdb
+D:\Krishna\Project\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.csproj.CopyComplete
+D:\Krishna\Project\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.csproj.AssemblyReference.cache
+D:\Vishal Working\ExpenseManagementSystem\bin\ExpenseManagementSystem.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\ExpenseManagementSystem.pdb
+D:\Vishal Working\ExpenseManagementSystem\bin\Antlr3.Runtime.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\Microsoft.Web.Infrastructure.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\Newtonsoft.Json.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Helpers.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Mvc.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Optimization.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Razor.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.WebPages.Deployment.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.WebPages.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.WebPages.Razor.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\WebGrease.dll
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Helpers.xml
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Mvc.xml
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Optimization.xml
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.WebPages.xml
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.WebPages.Deployment.xml
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.WebPages.Razor.xml
+D:\Vishal Working\ExpenseManagementSystem\bin\Newtonsoft.Json.xml
+D:\Vishal Working\ExpenseManagementSystem\bin\Antlr3.Runtime.pdb
+D:\Vishal Working\ExpenseManagementSystem\bin\System.Web.Razor.xml
+D:\Vishal Working\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.csproj.CoreCompileInputs.cache
+D:\Vishal Working\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.csproj.CopyComplete
+D:\Vishal Working\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.dll
+D:\Vishal Working\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.pdb
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\ExpenseManagementSystem.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\ExpenseManagementSystem.pdb
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\Antlr3.Runtime.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\Microsoft.Web.Infrastructure.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\Newtonsoft.Json.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Helpers.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Mvc.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Optimization.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Razor.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.WebPages.Deployment.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.WebPages.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.WebPages.Razor.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\WebGrease.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Helpers.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Mvc.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Optimization.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.WebPages.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.WebPages.Deployment.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.WebPages.Razor.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\Newtonsoft.Json.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\Antlr3.Runtime.pdb
+D:\ExpenseManagementSystem\ExpenseManagementSystem\bin\System.Web.Razor.xml
+D:\ExpenseManagementSystem\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.csproj.AssemblyReference.cache
+D:\ExpenseManagementSystem\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.csproj.CoreCompileInputs.cache
+D:\ExpenseManagementSystem\ExpenseManagementSystem\obj\Debug\ExpenseM.51803AFC.Up2Date
+D:\ExpenseManagementSystem\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.dll
+D:\ExpenseManagementSystem\ExpenseManagementSystem\obj\Debug\ExpenseManagementSystem.pdb

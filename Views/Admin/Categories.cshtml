@@ -1,0 +1,50 @@
+@using System.Data
+@model DataTable
+@{
+    ViewBag.Title = "Category Management";
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="premium-card">
+            <h5 class="fw-bold mb-4">Add New Category</h5>
+            <form action="@Url.Action("AddCategory", "Admin")" method="post">
+                <div class="mb-3">
+                    <label class="form-label small text-muted">Category Name</label>
+                    <input type="text" name="categoryName" class="form-control shadow-sm" placeholder="e.g. Subsistence" required />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small text-muted">Description</label>
+                    <textarea name="description" class="form-control shadow-sm" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn btn-premium w-100">Create Category</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="premium-card">
+            <h5 class="fw-bold mb-4">Existing Categories</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr class="text-muted small">
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (DataRow row in Model.Rows)
+                        {
+                            <tr>
+                                <td class="text-muted">#@row["CategoryId"]</td>
+                                <td class="fw-bold text-dark">@row["CategoryName"]</td>
+                                <td class="text-muted small">@row["Description"]</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

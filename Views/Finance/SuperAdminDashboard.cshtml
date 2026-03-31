@@ -1,0 +1,169 @@
+@{
+    Layout = null;
+    var TotalIncome = ViewBag.TotalIncome ?? 0;
+    var TotalAssigned = ViewBag.TotalAssigned ?? 0;
+    var TotalSpentActual = ViewBag.TotalSpentActual ?? 0;
+    var AvailableBalance = TotalIncome - TotalAssigned;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - Finance Hub</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #0c0a19; color: white; }
+        .glass-nav {
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .stat-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: ''; position: absolute; top: -50px; right: -50px;
+            width: 100px; height: 100px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(138,43,226,0.3) 0%, transparent 70%);
+            filter: blur(20px);
+        }
+        .stat-icon {
+            font-size: 2.5rem; margin-bottom: 15px;
+            background: -webkit-linear-gradient(#8a2be2, #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-table-wrapper {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .table { color: #e2e8f0; margin: 0; }
+        .table th { background: rgba(0,0,0,0.3); color: #94a3b8; font-weight: 500; text-transform: uppercase; font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .table td { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 16px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg px-4 py-3 glass-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-white text-uppercase letter-spacing-1" href="#"><i class="fa-solid fa-crown text-warning me-2"></i>Global Command</a>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-white-50 small"><i class="fa-solid fa-user-tie me-1"></i> SuperAdmin: @Session["FFullName"]</span>
+                <a href="@Url.Action("Logout", "Finance")" class="btn btn-sm btn-outline-light rounded-pill px-3 opacity-75">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container p-4 mt-4">
+        
+        <h2 class="fw-bold mb-4">Financial Overview Metrics</h2>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="fa-solid fa-money-bill-trend-up stat-icon text-success"></i>
+                    <p class="text-white-50 text-uppercase small fw-bold mb-1">Total System Income</p>
+                    <h2 class="fw-bold text-white m-0">₹@TotalIncome.ToString("N0")</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="fa-solid fa-users-gear stat-icon text-warning"></i>
+                    <p class="text-white-50 text-uppercase small fw-bold mb-1">Assigned by HR</p>
+                    <h2 class="fw-bold text-white m-0">₹@TotalAssigned.ToString("N0")</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="fa-solid fa-receipt stat-icon text-info"></i>
+                    <p class="text-white-50 text-uppercase small fw-bold mb-1">Spent by Accountants (Actual)</p>
+                    <h2 class="fw-bold text-white m-0">₹@TotalSpentActual.ToString("N0")</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card" style="background: rgba(138,43,226,0.1); border-color: rgba(138,43,226,0.5);">
+                    <i class="fa-solid fa-vault stat-icon" style="background: none; color: #8a2be2; -webkit-text-fill-color: initial;"></i>
+                    <p class="text-white-50 text-uppercase small fw-bold mb-1">Global Available Balance</p>
+                    <h2 class="fw-bold text-white m-0">₹@AvailableBalance.ToString("N0")</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h5 class="fw-bold mb-3"><i class="fa-solid fa-chart-pie me-2 text-primary"></i>Accountant Distributions</h5>
+                <div class="glass-table-wrapper table-responsive">
+                    <table class="table table-hover table-borderless">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Accountant</th>
+                                <th>Total Assigned</th>
+                                <th>Total Logged Spent</th>
+                                <th class="text-end pe-4">Utilization</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (System.Data.DataRow row in ((System.Data.DataTable)ViewBag.FundDistributions).Rows)
+                            {
+                                decimal a = Convert.ToDecimal(row["Assigned"]);
+                                decimal s = Convert.ToDecimal(row["Spent"]);
+                                decimal pct = a > 0 ? (s / a) * 100 : 0;
+                                <tr>
+                                    <td class="ps-4 fw-bold">@row["FullName"]</td>
+                                    <td class="text-warning">₹@a.ToString("N0")</td>
+                                    <td class="text-info">₹@s.ToString("N0")</td>
+                                    <td class="text-end pe-4">
+                                        <div class="progress w-100 mt-2" style="height: 6px; background: rgba(255,255,255,0.1); border-radius:3px;">
+                                            <div class="progress-bar bg-primary" style="width: @pct%"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h5 class="fw-bold mb-3"><i class="fa-solid fa-clock-rotate-left me-2 text-success"></i>Recent Incomes</h5>
+                <div class="glass-table-wrapper table-responsive">
+                    <table class="table table-hover table-borderless">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Source</th>
+                                <th>Amount</th>
+                                <th>Mode</th>
+                                <th class="text-end pe-4">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (System.Data.DataRow row in ((System.Data.DataTable)ViewBag.RecentIncome).Rows)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">@row["CompanyName"]</td>
+                                    <td class="text-success">+₹@Convert.ToDecimal(row["Amount"]).ToString("N0")</td>
+                                    <td class="text-white-50 small">@row["PaymentMode"]</td>
+                                    <td class="text-end pe-4 text-white-50 small">@Convert.ToDateTime(row["IncomeDate"]).ToString("dd MMM yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

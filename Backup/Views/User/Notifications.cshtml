@@ -1,0 +1,32 @@
+@using System.Data
+@model DataTable
+@{
+    ViewBag.Title = "Notifications";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="premium-card">
+            <h5 class="fw-bold mb-4">Recent Alerts</h5>
+            @if (Model.Rows.Count == 0)
+            {
+                <div class="text-center py-5">
+                    <i class="fa-solid fa-bell-slash fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">No new notifications.</p>
+                </div>
+            }
+            @foreach (DataRow row in Model.Rows)
+            {
+                <div class="d-flex gap-3 p-3 mb-3 border-bottom border-secondary border-opacity-25">
+                    <div class="icon-circle glass text-primary d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; border-radius: 50%;">
+                        <i class="fa fa-info-circle"></i>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-white">@row["Message"]</p>
+                        <span class="small text-muted">@Convert.ToDateTime(row["CreatedAt"]).ToString("dd MMM yyyy, hh:mm tt")</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,403 @@
+@using System.Data
+@{
+    ViewBag.Title = "Dashboard";
+    string role = ViewBag.Role;
+}
+
+<!-- Stats Overview -->
+<div class="row g-4 mb-4">
+    @if (role == "Admin")
+    {
+        <div class="col-md-3">
+            <div class="premium-card h-100 border-start border-4 border-primary">
+                <div class="d-flex justify-content-between">
+                    <div>
+                         <p class="text-muted text-uppercase small fw-bold mb-1">Total Profiles</p>
+                         <h3 class="fw-bold text-dark mb-0">@ViewBag.TotalUsers</h3>
+                    </div>
+                     <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                        <i class="fa-solid fa-users fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+             <div class="premium-card h-100 border-start border-4 border-warning">
+                <div class="d-flex justify-content-between">
+                    <div>
+                         <p class="text-muted text-uppercase small fw-bold mb-1">Total Budget</p>
+                         <h3 class="fw-bold text-dark mb-0">Rs. @ViewBag.TotalBudget</h3>
+                    </div>
+                     <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                        <i class="fa-solid fa-coins fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="premium-card h-100 border-start border-4 border-success">
+                <div class="d-flex justify-content-between">
+                    <div>
+                         <p class="text-muted text-uppercase small fw-bold mb-1">Total Spend</p>
+                         <h3 class="fw-bold text-dark mb-0">Rs. @ViewBag.TotalExpenses</h3>
+                    </div>
+                     <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                        <i class="fa-solid fa-wallet fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="premium-card h-100 border-start border-4 border-danger">
+                <div class="d-flex justify-content-between">
+                    <div>
+                         <p class="text-muted text-uppercase small fw-bold mb-1">Pending</p>
+                         <h3 class="fw-bold text-dark mb-0">Rs. @ViewBag.PendingAmount</h3>
+                    </div>
+                     <div class="icon-box bg-danger bg-opacity-10 text-danger rounded-circle p-3 d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                        <i class="fa-solid fa-hourglass-half fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- User Stats -->
+         <div class="col-md-4">
+            <div class="premium-card h-100 border-start border-4 border-primary">
+                <div class="d-flex justify-content-between">
+                    <div>
+                         <p class="text-muted text-uppercase small fw-bold mb-1">My Spend</p>
+                         <h3 class="fw-bold text-dark mb-0">Rs. @ViewBag.TotalExpenses</h3>
+                    </div>
+                     <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle p-3">
+                        <i class="fa-solid fa-wallet fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="premium-card h-100 border-start border-4 border-warning">
+                <div class="d-flex justify-content-between">
+                    <div>
+                         <p class="text-muted text-uppercase small fw-bold mb-1">Pending</p>
+                         <h3 class="fw-bold text-dark mb-0">Rs. @ViewBag.PendingAmount</h3>
+                    </div>
+                     <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle p-3">
+                        <i class="fa-solid fa-clock fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="premium-card h-100 border-start border-4 border-success">
+                <div class="d-flex justify-content-between">
+                    <div>
+                         <p class="text-muted text-uppercase small fw-bold mb-1">Approved</p>
+                         <h3 class="fw-bold text-dark mb-0">Rs. @ViewBag.ApprovedAmount</h3>
+                    </div>
+                     <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle p-3">
+                        <i class="fa-solid fa-check-circle fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <!-- Charts Section -->
+    <div class="col-lg-8">
+        <div class="premium-card h-100">
+             <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold m-0 text-dark">
+                    <i class="fa-solid fa-chart-line text-primary me-2"></i>
+                    @(role == "Admin" ? "Expense Timeline" : "Spending Analytics")
+                </h5>
+                @if(role == "Admin") {
+                     <a href="@Url.Action("Reports", "Admin")" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                        <i class="fa-solid fa-download me-1"></i> Reports
+                    </a>
+                }
+            </div>
+            <div style="height: 300px;">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category / Actions -->
+    <div class="col-lg-4">
+        <div class="premium-card h-100">
+            <h5 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-chart-pie text-accent me-2"></i>Category Distribution</h5>
+            <div class="position-relative" style="height: 220px;">
+                <canvas id="categoryChart"></canvas>
+            </div>
+             <div class="mt-4 pt-3 border-top border-light">
+                 <div class="d-grid gap-2">
+                    @if (role == "Admin")
+                    {
+                        <a href="@Url.Action("Categories", "Admin")" class="btn btn-light border hover-up text-start">
+                            <i class="fa-solid fa-layer-group text-primary me-2"></i> Manage Budgets
+                        </a>
+                        <a href="@Url.Action("Policies", "Admin")" class="btn btn-light border hover-up text-start">
+                            <i class="fa-solid fa-file-contract text-success me-2"></i> Update Policies
+                        </a>
+                    }
+                    else
+                    {
+                         <a href="@Url.Action("Add", "Expense")" class="btn btn-premium w-100 shadow-sm">
+                            <i class="fa-solid fa-plus me-2"></i> Add New Expense
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pending Approvals (Admin Only) -->
+@if (role == "Admin")
+{
+    var pending = ViewBag.PendingRequests as DataTable;
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="premium-card">
+                 <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold m-0 text-dark"><i class="fa-solid fa-clipboard-list text-warning me-2"></i>Recent Pending Approvals</h5>
+                    <a href="@Url.Action("List", "Expense")" class="btn btn-link text-decoration-none small fw-bold">View All</a>
+                </div>
+                
+                @if (pending != null && pending.Rows.Count > 0)
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>User</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (DataRow row in pending.Rows)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-sm bg-primary bg-opacity-10 text-primary rounded-circle me-2 d-flex align-items-center justify-content-center fw-bold" style="width:32px; height:32px;">
+                                                    @(row["FullName"] != null && row["FullName"].ToString().Length > 0 ? row["FullName"].ToString().Substring(0, 1) : "?")
+                                                </div>
+                                                <span class="fw-medium text-dark">@row["FullName"]</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge bg-light text-dark border">@row["CategoryName"]</span></td>
+                                        <td class="text-muted small">@Convert.ToDateTime(row["ExpenseDate"]).ToString("dd MMM yyyy")</td>
+                                        <td class="fw-bold text-dark">Rs. @row["Amount"]</td>
+                                        <td>
+                                            <div class="d-flex gap-2">
+                                                <a href="@Url.Action("UpdateStatus", "Expense", new { id = row["ExpenseId"], status = "Approved", returnUrl = "Dashboard" })" class="btn btn-sm btn-success rounded-pill px-3 shadow-sm">
+                                                    <i class="fa-solid fa-check me-1"></i> Approve
+                                                </a>
+                                                <a href="@Url.Action("UpdateStatus", "Expense", new { id = row["ExpenseId"], status = "Rejected", returnUrl = "Dashboard" })" class="btn btn-sm btn-outline-danger rounded-pill px-3 shadow-sm">
+                                                    <i class="fa-solid fa-xmark me-1"></i> Reject
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                     <div class="text-center py-4">
+                        <i class="fa-solid fa-check-circle fa-2x text-muted mb-2"></i>
+                        <p class="text-muted small m-0">No pending approvals.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+
+@section scripts {
+    <script>
+        // Data Preparation - using Html.Raw to inject the pre-serialized JSON string
+        var catDataRaw = @Html.Raw(ViewBag.CategoryJson ?? "[]");
+        var timelineDataRaw = @Html.Raw(ViewBag.TimelineJson ?? "[]");
+
+        console.log("Categories:", catDataRaw);
+        console.log("Timeline:", timelineDataRaw);
+
+        // 1. Doughnut Chart (Category Distribution)
+        const catCanvas = document.getElementById('categoryChart');
+        if(catDataRaw && catDataRaw.length > 0 && catDataRaw.some(x => x.TotalAmount > 0)) {
+            const pctx = catCanvas.getContext('2d');
+            const catLabels = catDataRaw.map(x => x.CategoryName);
+            const catValues = catDataRaw.map(x => x.TotalAmount);
+            
+            new Chart(pctx, {
+                type: 'doughnut',
+                data: {
+                    labels: catLabels,
+                    datasets: [{
+                        data: catValues,
+                        backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'],
+                        borderWidth: 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { usePointStyle: true, padding: 15, font: { family: "'Inter', sans-serif" } } },
+                        tooltip: { 
+                             callbacks: {
+                                label: function(context) {
+                                    return context.label + ': Rs. ' + context.formattedValue;
+                                }
+                             }
+                        }
+                    },
+                    cutout: '75%',
+                    onClick: (e, elements, chart) => {
+                        if (elements[0]) {
+                            const i = elements[0].index;
+                            const catName = chart.data.labels[i];
+                            window.location.href = '@Url.Action("Reports", "Admin")?category=' + encodeURIComponent(catName);
+                        }
+                    },
+                    onHover: (event, chartElement) => {
+                        event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                    }
+                }
+            });
+        } else {
+             // Empty State for Category Chart
+             const parent = catCanvas.parentElement;
+             parent.innerHTML = `
+                <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+                    <i class="fa-solid fa-chart-pie fa-3x mb-3 text-light"></i>
+                    <p class="small mb-0">No data available yet</p>
+                </div>
+             `;
+        }
+
+        // 2. Line Chart (Timeline)
+        const lineCanvas = document.getElementById('mainChart');
+        if(lineCanvas) {
+            if(timelineDataRaw && timelineDataRaw.length > 0) {
+                 const dates = timelineDataRaw.map(x => x.Date);
+                 const totals = timelineDataRaw.map(x => x.Total);
+    
+                 new Chart(lineCanvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: dates,
+                        datasets: [{
+                            label: 'Expenses',
+                            data: totals,
+                            borderColor: '#6366f1',
+                            backgroundColor: (context) => {
+                                const ctx = context.chart.ctx;
+                                const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                                gradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
+                                gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+                                return gradient;
+                            },
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#6366f1',
+                            pointBorderWidth: 2,
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { 
+                                beginAtZero: true, 
+                                grid: { borderDash: [5, 5], color: '#f3f4f6' },
+                                ticks: { font: { family: "'Inter', sans-serif" }, callback: function(value) { return 'Rs. ' + value; } }
+                            },
+                            x: { 
+                                grid: { display : false },
+                                ticks: { font: { family: "'Inter', sans-serif" } }
+                            }
+                        },
+                        plugins: { 
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                                titleFont: { family: "'Inter', sans-serif" },
+                                bodyFont: { family: "'Inter', sans-serif" },
+                                padding: 10,
+                                cornerRadius: 8,
+                                displayColors: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Expense: Rs. ' + context.formattedValue;
+                                    }
+                                }
+                            }
+                        },
+                        onClick: (e, elements, chart) => {
+                            if (elements[0]) {
+                                const i = elements[0].index;
+                                const dateStr = chart.data.labels[i]; 
+                                // Assuming Format is 'dd MMM' (e.g. 10 Feb). We might need full date for robust filtering.
+                                // For now, let's just pass it, but ideally we'd pass a hidden full-date array.
+                                // The current timeline query groups by 'dd MMM', so let's stick to that or standard date if we can.
+                                // Since users probably want to see expenses for that specific day:
+                                
+                                // Re-using the logic from HomeController - the label is 'dd MMM'. 
+                                // Since we don't have the year in the label, it might be ambiguous. 
+                                // However, for a 7-day timeline, it's usually fine. 
+                                // Better approach: Construct a date string assuming current year or use the index to find the date from the raw data.
+                                
+                                const rawRecord = timelineDataRaw[i]; // Access raw object
+                                // If rawRecord has a full date field, use it. 
+                                // Looking at HomeController: SELECT FORMAT(ExpenseDate, 'dd MMM') as Date ... GROUP BY ... ExpenseDate
+                                // Wait, the SQL groups by 'dd MMM' AND 'ExpenseDate'. 
+                                // But the select uses 'FORMAT(...)' as 'Date'. 
+                                // Let's check HomeController carefully.
+                                // The code is: SELECT FORMAT(ExpenseDate, 'dd MMM') as Date ... 
+                                // Actually, grouping by both might cause split lines if times differ, but assuming date-only grouping is intended.
+                                // Let's try to pass the date string to reports. Reports expects YYYY-MM-DD.
+                                // We need to convert '10 Feb' to a parseable date.
+                                // Javascript Date parsing of '10 Feb' usually defaults to current year.
+                                
+                                const clickedDate = new Date(dateStr + " " + new Date().getFullYear());
+                                // Format to YYYY-MM-DD for the HTML input[type=date]
+                                const formattedDate = clickedDate.toISOString().split('T')[0];
+                                
+                                window.location.href = '@Url.Action("Reports", "Admin")?startDate=' + formattedDate + '&endDate=' + formattedDate;
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                        }
+                    }
+                });
+            } else {
+                 // Empty State for Timeline Chart
+                 const parent = lineCanvas.parentElement;
+                 parent.innerHTML = `
+                    <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+                        <i class="fa-solid fa-chart-line fa-3x mb-3 text-light"></i>
+                        <p class="small mb-0">No activity in the last 7 days</p>
+                    </div>
+                 `;
+            }
+        }
+    </script>
+}

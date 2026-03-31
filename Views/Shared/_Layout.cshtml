@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Expense Management System</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" />
+</head>
+<body>
+    <div class="bg-molecules"></div>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="sidebar d-flex flex-column">
+            <div class="p-4 border-bottom border-light">
+                <h5 class="fw-bold text-gradient m-0">
+                    <i class="fa-solid fa-chart-simple me-2"></i>ExpensePro
+                </h5>
+            </div>
+            
+            <nav class="mt-4 flex-grow-1">
+                <p class="small text-muted fw-bold px-4 mb-2 text-uppercase">Menu</p>
+                <a href="@Url.Action("Dashboard", "Home")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+                
+                @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+                {
+                    <a href="@Url.Action("Categories", "Admin")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "Categories" ? "active" : "")">
+                        <i class="fa-solid fa-layer-group"></i> Categories
+                    </a>
+                    <a href="@Url.Action("Policies", "Admin")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "Policies" ? "active" : "")">
+                        <i class="fa-solid fa-file-contract"></i> Policies
+                    </a>
+                    <a href="@Url.Action("Reports", "Admin")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "Reports" ? "active" : "")">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Reports
+                    </a>
+                }
+                else 
+                {
+                    <a href="@Url.Action("List", "Expense")" class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Expense" ? "active" : "")">
+                        <i class="fa-solid fa-receipt"></i> My Expenses
+                    </a>
+                }
+                
+                <a href="@Url.Action("Notifications", "User")" class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "User" ? "active" : "")">
+                    <i class="fa-solid fa-bell"></i> Notifications
+                </a>
+            </nav>
+
+            <div class="p-3 border-top border-light">
+                <a href="@Url.Action("Logout", "Account")" class="btn btn-sm btn-outline-danger w-100 rounded-pill">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <header class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                     <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-1 small text-muted">
+                            <li class="breadcrumb-item">App</li>
+                            <li class="breadcrumb-item active">@ViewBag.Title</li>
+                        </ol>
+                    </nav>
+                    <h3 class="fw-bold m-0 text-dark">@ViewBag.Title</h3>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <div class="premium-card p-2 px-3 rounded-pill d-flex align-items-center gap-2 py-1">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px; height:32px">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <span class="d-block small fw-bold lh-1">@User.Identity.Name</span>
+                            <span class="d-block text-muted lh-1" style="font-size: 10px;">@Session["Role"]</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            @RenderBody()
+        </div>
+    }
+    else
+    {
+        <nav class="navbar navbar-expand-lg navbar-light glass sticky-top py-3" style="background: rgba(255, 255, 255, 0.9);">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-dark" href="@Url.Action("Index", "Home")">
+                    <i class="fa-solid fa-chart-simple text-primary me-2"></i>ExpensePro
+                </a>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-premium px-4 shadow-sm rounded-pill">Login</a>
+                </div>
+            </div>
+        </nav>
+        @RenderBody()
+    }
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

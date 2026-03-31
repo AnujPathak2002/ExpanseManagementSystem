@@ -1,0 +1,93 @@
+@using System.Data
+@model DataTable
+@{
+    ViewBag.Title = "Manage Expenses";
+    string role = Session["Role"]?.ToString() ?? "User";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1">Expense Log</h4>
+        <p class="text-muted m-0 small">View, track, and manage all expenditure records.</p>
+    </div>
+    @if (role != "Admin")
+    {
+        <a href="@Url.Action("Add", "Expense")" class="btn btn-premium shadow">
+            <i class="fa fa-plus me-2"></i> New Expense
+        </a>
+    }
+</div>
+
+<div class="premium-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="bg-light">
+                <tr class="text-muted small text-uppercase fw-bold">
+                    <th class="py-3 ps-4">Date</th>
+                    <th class="py-3">Category</th>
+                    <th class="py-3">Description</th>
+                    <th class="py-3">Amount</th>
+                    <th class="py-3">User</th>
+                    <th class="py-3">Status</th>
+                    <th class="py-3 text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Rows.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-folder-open fa-2x mb-3 opacity-50"></i>
+                            <p>No records found.</p>
+                        </td>
+                    </tr>
+                }
+                @foreach (DataRow row in Model.Rows)
+                {
+                    <tr>
+                        <td class="ps-4">@Convert.ToDateTime(row["ExpenseDate"]).ToString("dd MMM yyyy")</td>
+                        <td>
+                            <span class="badge glass text-white fw-normal">
+                                <i class="fa-solid fa-tag me-1 text-primary small"></i> @row["CategoryName"]
+                            </span>
+                        </td>
+                        <td><span class="text-truncate d-inline-block" style="max-width: 200px;">@row["Description"]</span></td>
+                        <td class="fw-bold text-dark">Rs. @row["Amount"]</td>
+                        <td><small class="text-muted">@row["FullName"]</small></td>
+                        <td>
+                            @if (row["Status"].ToString() == "Approved") {
+                                <span class="badge bg-success bg-opacity-20 text-success rounded-pill px-3">Approved</span>
+                            } else if (row["Status"].ToString() == "Rejected") {
+                                <span class="badge bg-danger bg-opacity-20 text-danger rounded-pill px-3">Rejected</span>
+                            } else {
+                                <span class="badge bg-warning bg-opacity-20 text-warning rounded-pill px-3">Pending</span>
+                            }
+                        </td>
+                        <td class="text-end pe-4">
+                            @if (role == "Admin" && row["Status"].ToString() == "Pending")
+                            {
+                                <a href="@Url.Action("UpdateStatus", "Expense", new { id = row["ExpenseId"], status = "Approved" })" class="btn btn-sm btn-success rounded-circle" title="Approve">
+                                    <i class="fa fa-check"></i>
+                                </a>
+                                <a href="@Url.Action("UpdateStatus", "Expense", new { id = row["ExpenseId"], status = "Rejected" })" class="btn btn-sm btn-danger rounded-circle ms-1" title="Reject">
+                                    <i class="fa fa-times"></i>
+                                </a>
+                            }
+                            
+                            <a href="https://wa.me/?text=Expense Details:%0AAmount: Rs. @row["Amount"]%0ACategory: @row["CategoryName"]%0ADescription: @row["Description"]" target="_blank" class="btn btn-sm btn-outline-success ms-2 rounded-pill" title="WhatsApp">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+
+                            @if (role == "Admin" || row["Status"].ToString() == "Pending")
+                            {
+                                <a href="@Url.Action("Delete", "Expense", new { id = row["ExpenseId"] })" class="btn btn-sm btn-outline-danger ms-1 rounded-pill" onclick="return confirm('Remove this record?')" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
